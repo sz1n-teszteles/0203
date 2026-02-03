@@ -1,11 +1,12 @@
 //tools.js
 
 function calcSurface(radius, height) {
-    if (radius <= 0) {
-        throw new Error('Hiba! a sugár értéke 0 vagy kisebb')
+    
+    if (height <= 0 || radius <= 0) {
+        throw new Error('Hiba! Az érték 0 vagy kisebb!')
     }
-    if (height <= 0) {
-        throw new Error('Hiba! A magasság értéke 0 vagy kisebb!')
+    else if (radius > 10000000 || height > 10000000) {
+        throw new Error('Hiba! Az érték túl nagy!')
     }
     let surface =
         2 * Math.PI * Math.pow(radius, 2) +
@@ -21,5 +22,6 @@ function isGoodInput(input) {
         return false;
     }
 }
+
 
 export {calcSurface, isGoodInput}
